@@ -12,7 +12,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -20,25 +20,20 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "./common";
+} from './common';
 
 export interface InfoContractInterface extends Interface {
-  getFunction(
-    nameOrSignature: "setInfo" | "sayHi" | "getInfo"
-  ): FunctionFragment;
+  getFunction(nameOrSignature: 'setInfo' | 'sayHi' | 'getInfo'): FunctionFragment;
 
-  getEvent(nameOrSignatureOrTopic: "Instructor"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: 'Instructor'): EventFragment;
 
-  encodeFunctionData(
-    functionFragment: "setInfo",
-    values: [string, BigNumberish]
-  ): string;
-  encodeFunctionData(functionFragment: "sayHi", values?: undefined): string;
-  encodeFunctionData(functionFragment: "getInfo", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'setInfo', values: [string, BigNumberish]): string;
+  encodeFunctionData(functionFragment: 'sayHi', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'getInfo', values?: undefined): string;
 
-  decodeFunctionResult(functionFragment: "setInfo", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "sayHi", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "getInfo", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'setInfo', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'sayHi', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'getInfo', data: BytesLike): Result;
 }
 
 export namespace InstructorEvent {
@@ -63,70 +58,54 @@ export interface InfoContract extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
-  removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
-  ): Promise<this>;
+  removeAllListeners<TCEvent extends TypedContractEvent>(event?: TCEvent): Promise<this>;
 
-  setInfo: TypedContractMethod<
-    [_name: string, _age: BigNumberish],
-    [void],
-    "nonpayable"
-  >;
+  setInfo: TypedContractMethod<[_name: string, _age: BigNumberish], [void], 'nonpayable'>;
 
-  sayHi: TypedContractMethod<[], [string], "view">;
+  sayHi: TypedContractMethod<[], [string], 'view'>;
 
-  getInfo: TypedContractMethod<[], [[string, bigint]], "view">;
+  getInfo: TypedContractMethod<[], [[string, bigint]], 'view'>;
 
-  getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
-  ): T;
+  getFunction<T extends ContractMethod = ContractMethod>(key: string | FunctionFragment): T;
 
   getFunction(
-    nameOrSignature: "setInfo"
-  ): TypedContractMethod<
-    [_name: string, _age: BigNumberish],
-    [void],
-    "nonpayable"
-  >;
-  getFunction(
-    nameOrSignature: "sayHi"
-  ): TypedContractMethod<[], [string], "view">;
-  getFunction(
-    nameOrSignature: "getInfo"
-  ): TypedContractMethod<[], [[string, bigint]], "view">;
+    nameOrSignature: 'setInfo',
+  ): TypedContractMethod<[_name: string, _age: BigNumberish], [void], 'nonpayable'>;
+  getFunction(nameOrSignature: 'sayHi'): TypedContractMethod<[], [string], 'view'>;
+  getFunction(nameOrSignature: 'getInfo'): TypedContractMethod<[], [[string, bigint]], 'view'>;
 
   getEvent(
-    key: "Instructor"
+    key: 'Instructor',
   ): TypedContractEvent<
     InstructorEvent.InputTuple,
     InstructorEvent.OutputTuple,
@@ -134,7 +113,7 @@ export interface InfoContract extends BaseContract {
   >;
 
   filters: {
-    "Instructor(string,uint256)": TypedContractEvent<
+    'Instructor(string,uint256)': TypedContractEvent<
       InstructorEvent.InputTuple,
       InstructorEvent.OutputTuple,
       InstructorEvent.OutputObject

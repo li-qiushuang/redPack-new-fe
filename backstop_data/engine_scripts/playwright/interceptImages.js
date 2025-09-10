@@ -25,7 +25,7 @@ module.exports = async function (page, scenario) {
     route.fulfill({
       body: IMAGE_DATA_BUFFER,
       headers: HEADERS_STUB,
-      status: 200
+      status: 200,
     });
   });
 };

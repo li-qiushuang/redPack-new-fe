@@ -1,15 +1,15 @@
-import { useState } from 'react'
-import { WagmiProvider, createConfig, http } from 'wagmi'
-import { sepolia } from 'wagmi/chains'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { injected } from 'wagmi/connectors'
-import { WalletConnector } from '@/components/WalletConnector'
-import { SendRedPacket } from '@/components/SendRedPacket'
-import { ClaimRedPacket } from '@/components/ClaimRedPacket'
-import { MyRedPackets } from '@/components/MyRedPackets'
+import { useState } from 'react';
+import { WagmiProvider, createConfig, http } from 'wagmi';
+import { sepolia } from 'wagmi/chains';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { injected } from 'wagmi/connectors';
+import { WalletConnector } from '@/components/WalletConnector';
+import { SendRedPacket } from '@/components/SendRedPacket';
+import { ClaimRedPacket } from '@/components/ClaimRedPacket';
+import { MyRedPackets } from '@/components/MyRedPackets';
 
 // 创建查询客户端
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 // 配置wagmi - 使用Sepolia测试网
 const config = createConfig({
@@ -18,17 +18,15 @@ const config = createConfig({
   transports: {
     [sepolia.id]: http(),
   },
-})
-
+});
 
 const HomePage = () => {
-  const [activeTab, setActiveTab] = useState('send')
+  const [activeTab, setActiveTab] = useState('send');
 
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
-
           {/* 浮动元素 */}
           <div className="absolute top-20 left-20 w-20 h-20 bg-pink-500/20 rounded-full blur-xl animate-pulse"></div>
           <div className="absolute top-40 right-32 w-32 h-32 bg-purple-500/20 rounded-full blur-2xl animate-pulse delay-1000"></div>
@@ -61,15 +59,16 @@ const HomePage = () => {
                   {[
                     { id: 'send', label: '发红包', icon: '🎁' },
                     { id: 'claim', label: '抢红包', icon: '⚡' },
-                    { id: 'myPackets', label: '我的红包', icon: '📊' }
+                    { id: 'myPackets', label: '我的红包', icon: '📊' },
                   ].map(tab => (
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeTab === tab.id
-                        ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg transform scale-105'
-                        : 'text-white/70 hover:text-white hover:bg-white/10'
-                        }`}
+                      className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+                        activeTab === tab.id
+                          ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg transform scale-105'
+                          : 'text-white/70 hover:text-white hover:bg-white/10'
+                      }`}
                     >
                       <span className="mr-2">{tab.icon}</span>
                       {tab.label}
@@ -96,8 +95,8 @@ const HomePage = () => {
           </div>
         </div>
       </QueryClientProvider>
-    </WagmiProvider >
-  )
-}
+    </WagmiProvider>
+  );
+};
 
-export default HomePage
+export default HomePage;
